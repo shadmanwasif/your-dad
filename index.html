@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Chess8x8 — Animated Club Sidebar</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: radial-gradient(circle at top, #0f2544 0%, #040914 70%);
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      color: #ffffff;
+      padding: 20px;
+      overflow-x: hidden;
+    }
+
+    /* Animated outer border wrapper */
+    .sidebar-wrapper {
+      position: relative;
+      width: 100%;
+      max-width: 330px;
+      padding: 3px;
+      border-radius: 22px;
+      background: linear-gradient(45deg, #ffd700, #00d2ff, #ff007a, #00e676, #ffd700);
+      background-size: 400% 400%;
+      animation: gradientBorder 6s ease infinite;
+      box-shadow: 0 0 35px rgba(255, 215, 0, 0.25), 0 0 60px rgba(0, 210, 255, 0.15);
+    }
+
+    @keyframes gradientBorder {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    /* Main Sidebar Card */
+    .sidebar {
+      position: relative;
+      background: linear-gradient(180deg, #071326 0%, #0b1f3b 50%, #06101f 100%);
+      border-radius: 20px;
+      padding: 18px 14px;
+      overflow: hidden;
+    }
+
+    /* Floating background chess pieces */
+    .bg-piece {
+      position: absolute;
+      color: rgba(255, 215, 0, 0.06);
+      font-size: 42px;
+      pointer-events: none;
+      animation: floatBg 8s ease-in-out infinite;
+    }
+    .bg-p1 { top: 10%; left: 6%; animation-delay: 0s; }
+    .bg-p2 { top: 38%; right: 6%; font-size: 52px; animation-delay: 2s; }
+    .bg-p3 { bottom: 20%; left: 8%; font-size: 46px; animation-delay: 4s; }
+    .bg-p4 { bottom: 6%; right: 10%; font-size: 38px; animation-delay: 1s; }
+
+    @keyframes floatBg {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      50% { transform: translateY(-14px) rotate(8deg); }
+    }
+
+    /* Card sections */
+    .card {
+      position: relative;
+      z-index: 2;
+      background: rgba(15, 37, 68, 0.78);
+      backdrop-filter: blur(8px);
+      border-radius: 14px;
+      padding: 14px 12px;
+      margin-bottom: 14px;
+      border: 1px solid rgba(255, 215, 0, 0.25);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.35);
+      animation: fadeSlideUp 0.7s ease forwards;
+      opacity: 0;
+    }
+
+    .card:nth-child(5) { animation-delay: 0.05s; }
+    .card:nth-child(6) { animation-delay: 0.15s; }
+    .card:nth-child(7) { animation-delay: 0.25s; }
+    .card:nth-child(8) { animation-delay: 0.35s; }
+    .card:nth-child(9) { animation-delay: 0.45s; margin-bottom: 0; }
+
+    @keyframes fadeSlideUp {
+      from { opacity: 0; transform: translateY(18px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Hero Header */
+    .hero {
+      text-align: center;
+      border: 1px solid rgba(255, 215, 0, 0.55);
+      box-shadow: inset 0 0 22px rgba(255, 215, 0, 0.12);
+    }
+
+    .crown-row {
+      font-size: 20px;
+      letter-spacing: 5px;
+      margin-bottom: 4px;
+      display: inline-block;
+      animation: floatPiece 2.8s ease-in-out infinite;
+    }
+
+    @keyframes floatPiece {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-5px); }
+    }
+
+    .title {
+      font-size: 28px;
+      font-weight: 900;
+      letter-spacing: 2px;
+      background: linear-gradient(90deg, #ffe066, #ffffff, #ffd700, #ffe066);
+      background-size: 200% auto;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      animation: shimmerText 3.5s linear infinite;
+    }
+
+    @keyframes shimmerText {
+      to { background-position: 200% center; }
+    }
+
+    .divider {
+      height: 2px;
+      width: 75%;
+      margin: 8px auto;
+      background: linear-gradient(90deg, transparent, #ffd700, transparent);
+    }
+
+    .subtitle {
+      font-size: 11px;
+      color: #cfe0f5;
+      letter-spacing: 0.8px;
+      text-transform: uppercase;
+      font-weight: 700;
+    }
+
+    .owner-badge {
+      display: inline-block;
+      margin-top: 12px;
+      padding: 7px 15px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 900;
+      color: #050d1a;
+      background: linear-gradient(90deg, #ffae00, #ffe57f, #ffae00);
+      background-size: 200% auto;
+      box-shadow: 0 0 15px rgba(255, 200, 0, 0.55);
+      animation: pulseBadge 2s infinite ease-in-out, shimmerBg 3s linear infinite;
+    }
+
+    @keyframes pulseBadge {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.05); }
+    }
+
+    @keyframes shimmerBg {
+      to { background-position: 200% center; }
+    }
+
+    .tags {
+      font-size: 10px;
+      color: #7dd3fc;
+      margin-top: 8px;
+      font-weight: 700;
+      letter-spacing: 0.6px;
+    }
+
+    /* Section Headers */
+    .section-title {
+      text-align: center;
+      font-size: 13px;
+      font-weight: 800;
+      color: #ffd700;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      padding-bottom: 7px;
+      margin-bottom: 10px;
+      border-bottom: 1px solid rgba(255, 215, 0, 0.35);
+    }
+
+    /* Goals List */
+    .goal-item {
+      background: rgba(255, 255, 255, 0.06);
+      padding: 7px 10px;
+      border-radius: 8px;
+      margin-bottom: 6px;
+      font-size: 12px;
+      color: #eaf2fb;
+      border-left: 4px solid #ffd700;
+      transition: transform 0.25s ease, background 0.25s ease;
+    }
+    .goal-item:last-child { margin-bottom: 0; }
+    .goal-item:hover {
+      transform: translateX(6px);
+      background: rgba(255, 255, 255, 0.13);
+    }
+    .g-blue { border-left-color: #00d2ff; }
+    .g-pink { border-left-color: #ff4b72; }
+    .g-purple { border-left-color: #a855f7; }
+    .g-green { border-left-color: #00e676; }
+
+    /* Animated 3D Shiny Buttons */
+    .btn {
+      position: relative;
+      display: block;
+      width: 100%;
+      padding: 11px 12px;
+      margin-bottom: 10px;
+      border-radius: 11px;
+      text-align: center;
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 900;
+      letter-spacing: 0.4px;
+      overflow: hidden;
+      transition: transform 0.2s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.2s ease;
+      cursor: pointer;
+    }
+    .btn:last-child { margin-bottom: 0; }
+
+    /* Glass shine sweep effect */
+    .btn::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 55%;
+      height: 100%;
+      background: linear-gradient(120deg, transparent, rgba(255, 255, 255, 0.45), transparent);
+      transform: skewX(-25deg);
+      animation: shineSweep 3.5s infinite;
+    }
+
+    @keyframes shineSweep {
+      0% { left: -100%; }
+      35%, 100% { left: 160%; }
+    }
+
+    .btn:hover {
+      transform: translateY(-3px) scale(1.03);
+    }
+
+    .btn:active {
+      transform: translateY(2px) scale(0.98);
+    }
+
+    .btn-blue {
+      background: linear-gradient(90deg, #0072ff, #00c6ff);
+      color: #ffffff;
+      border: 2px solid #80e5ff;
+      box-shadow: 0 4px 0 #004499, 0 0 14px rgba(0, 198, 255, 0.45);
+    }
+
+    .btn-red {
+      background: linear-gradient(90deg, #ff416c, #ff4b2b);
+      color: #ffffff;
+      border: 2px solid #ff99a8;
+      box-shadow: 0 4px 0 #a31c2e, 0 0 14px rgba(255, 65, 108, 0.45);
+    }
+
+    .btn-purple {
+      background: linear-gradient(90deg, #7b2ff7, #f107a3);
+      color: #ffffff;
+      border: 2px solid #e29eff;
+      box-shadow: 0 4px 0 #4c11a8, 0 0 14px rgba(241, 7, 163, 0.45);
+    }
+
+    .btn-orange {
+      background: linear-gradient(90deg, #ff6a00, #ee0979);
+      color: #ffffff;
+      border: 2px solid #ffb380;
+      box-shadow: 0 4px 0 #991f00, 0 0 14px rgba(255, 106, 0, 0.45);
+    }
+
+    .btn-gold {
+      background: linear-gradient(90deg, #ff9900, #ffd700, #ff9900);
+      color: #050d1a;
+      border: 2px solid #fff3a1;
+      box-shadow: 0 4px 0 #a66300, 0 0 18px rgba(255, 215, 0, 0.6);
+      animation: pulseBadge 2.4s infinite ease-in-out;
+    }
+
+    .btn-green {
+      background: linear-gradient(90deg, #00b09b, #00e676);
+      color: #051f18;
+      border: 2px solid #a7ffeb;
+      box-shadow: 0 4px 0 #006e47, 0 0 14px rgba(0, 230, 118, 0.45);
+    }
+
+    /* Ripple circle on click */
+    .ripple {
+      position: absolute;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.6);
+      transform: scale(0);
+      animation: rippleAnim 0.6s linear;
+      pointer-events: none;
+    }
+
+    @keyframes rippleAnim {
+      to { transform: scale(4); opacity: 0; }
+    }
+
+    /* Footer */
+    .footer {
+      text-align: center;
+      font-size: 11px;
+      color: #b8cce4;
+      border: 1px dashed rgba(255, 215, 0, 0.5);
+    }
+    .footer b { color: #ffffff; }
+    .footer span { color: #ffd700; font-weight: 800; }
+  </style>
+</head>
+<body>
+
+  <div class="sidebar-wrapper">
+    <div class="sidebar">
+      <!-- Floating background icons -->
+      <div class="bg-piece bg-p1">♞</div>
+      <div class="bg-piece bg-p2">♛</div>
+      <div class="bg-piece bg-p3">♜</div>
+      <div class="bg-piece bg-p4">♝</div>
+
+      <!-- HERO HEADER -->
+      <div class="card hero">
+        <div class="crown-row">♔♕♖♗♘</div>
+        <div class="title">CHESS8x8</div>
+        <div class="divider"></div>
+        <div class="subtitle">Est. Dec 19, 2026 • Open to All</div>
+        <div class="owner-badge">👑 OWNER: @shadmanwasif</div>
+        <div class="tags">⚔️ DAILY • VOTE • LIVE • ARENAS ⚔️</div>
+      </div>
+
+      <!-- CLUB GOALS -->
+      <div class="card">
+        <div class="section-title">🎯 2026–2027 Club Goals</div>
+        <div class="goal-item">✉️ Active <b>Daily Matches</b></div>
+        <div class="goal-item g-blue">🗳️ Strong <b>Vote Chess</b> Squad</div>
+        <div class="goal-item g-pink">⚡ Weekly <b>Live Club Matches</b></div>
+        <div class="goal-item g-purple">🏟️ Multiple <b>Club Arenas</b></div>
+        <div class="goal-item g-green">🛡️ 100% <b>Fair Play</b> Community</div>
+      </div>
+
+      <!-- CLUB NAVIGATION -->
+      <div class="card">
+        <div class="section-title">🧭 Club Navigation</div>
+        <a class="btn btn-blue" href="https://www.chess.com/club/votechess/chess8x8" target="_blank">🗳️ Vote Chess</a>
+        <a class="btn btn-red" href="https://www.chess.com/clubs/upcomingevents/chess8x8?type=daily" target="_blank">✉️ Upcoming Daily Events</a>
+        <a class="btn btn-purple" href="https://www.chess.com/club/leaderboard/chess8x8" target="_blank">🏆 Club Leaderboard</a>
+        <a class="btn btn-orange" href="YOUR_RULES_LINK_HERE" target="_blank">📜 Official Club Rules</a>
+      </div>
+
+      <!-- HEADQUARTERS & SUPPORT -->
+      <div class="card">
+        <div class="section-title">🌐 Headquarters &amp; Support</div>
+        <a class="btn btn-gold" href="YOUR_HQ_LINK_HERE" target="_blank">🏛️ Club Headquarters</a>
+        <a class="btn btn-green" href="YOUR_SUPPORT_LINK_HERE" target="_blank">🛟 Support &amp; Help Desk</a>
+      </div>
+
+      <!-- FOOTER -->
+      <div class="card footer">
+        <div class="crown-row" style="font-size:14px; letter-spacing:3px;">♟️ ✨ ♟️</div><br>
+        <b>Chess8x8</b> • Open to Every Player<br>
+        <span>Designed by @shadmanwasif</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Click Ripple JavaScript -->
+  <script>
+    document.querySelectorAll('.btn').forEach(btn => {
+      btn.addEventListener('click', function (e) {
+        const circle = document.createElement('span');
+        const rect = this.getBoundingClientRect();
+        const size = Math.max(rect.width, rect.height);
+        circle.style.width = circle.style.height = `${size}px`;
+        circle.style.left = `${e.clientX - rect.left - size / 2}px`;
+        circle.style.top = `${e.clientY - rect.top - size / 2}px`;
+        circle.classList.add('ripple');
+        this.appendChild(circle);
+        setTimeout(() => circle.remove(), 600);
+      });
+    });
+  </script>
+
+</body>
+</html>
